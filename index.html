@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CorDeFundo</title>
+  <style>
+
+    ::selection {
+  background-color: #FF8C00; 
+  color: white;              
+}
+
+    #titulo {
+      animation: pulse 1s infinite alternate;
+    }
+
+.container {
+      width: 80%;              
+      max-width: 1200px;        
+      margin: 0 auto;           
+      padding: 20px;            
+      background-color: #f4f4f4; 
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+    @keyframes pulse {
+      0% {
+        color: #FFD700;
+      }
+      100% {
+        color: #FF8C00;
+      }
+    }
+
+    body {
+      transition: background-color 1s;
+      font-family: Arial, sans-serif;
+      color: black;
+      text-align: center;
+      padding-top: 70px;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        font-size: 35px;
+        padding-top: 50px;
+      }
+
+      #hora, #data, #mensagem {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1 id="titulo">Bem-vindo(a)!</h1>
+  <p id="texto">A cor da página mudará automaticamente conforme o horário atual.</p>
+
+  <p id="hora"></p>
+  <p id="data"></p>
+  <p id="mensagem"></p>
+
+</div>
+
+  <script>
+    function tempo() {
+
+      const agora = new Date();
+      const hora = agora.getHours();
+      const minutos = agora.getMinutes().toString().padStart(2, "0");
+      const segundos = agora.getSeconds().toString().padStart(2, '0');
+
+      let cor;
+      let mensagem;
+
+      if (hora >= 6 && hora < 12) {
+        cor = "#FFD700"; 
+        mensagem = "☀️ Bom dia!";
+      } else if (hora >= 12 && hora < 18) {
+        cor = "#FF8C00"; 
+        mensagem = "Boa tarde!";
+      } else if (hora >= 18 && hora < 23) {
+        cor = "#1E90FF"; 
+        mensagem = "🌙 Boa noite!";
+      } else {
+        cor = "#2F4F4F";
+        mensagem = "🌅 Boa madrugada!";
+      }
+
+      document.body.style.backgroundColor = cor;
+
+      document.getElementById("titulo").innerHTML = mensagem;
+
+      document.getElementById("hora").innerText = `⏱️ Agora são ${hora}:${minutos}:${segundos}`;
+
+      const opcoes = {
+        weekday: "long", 
+        year: "numeric",
+        month: "long",  
+        day: "numeric"   
+      };
+
+      const dataFormatada = agora.toLocaleDateString("pt-BR", opcoes);
+      document.getElementById("data").innerText = '📅 ' + dataFormatada;
+      
+      document.getElementById("mensagem").innerText = mensagem;
+    }
+
+    setInterval(tempo, 1000);
+
+    tempo();
+
+  </script>
+</body>
+</html>
